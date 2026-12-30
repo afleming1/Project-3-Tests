@@ -1,15 +1,16 @@
 {
-  "name": "project-3-tests",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {},
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@playwright/test": "^1.66.1",
-    "@types/node": "^26.6.12",
-    "typescript": "^7.1.2"
-  }
+    "name": "project-3-tests",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {},
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "devDependencies": {
+        "@playwright/test": "^1.66.1",
+        "@types/node": "^26.6.12",
+        "typescript": "^7.1.2"
+    }
 }
