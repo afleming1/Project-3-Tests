@@ -1,2 +1,1 @@
-# Project-3-Tests
-Planetarium Project 3 Tests
+# Project 3 Tests
