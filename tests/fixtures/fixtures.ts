@@ -21,7 +21,7 @@ export interface DeleteFixtures {
 }
 
 export interface NamingFixtures {
-    
+    naming: DashboardPOM
 }
 
 export interface RegistrationFixtures {
