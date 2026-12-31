@@ -19,4 +19,4 @@ databaseTest.describe("Database Tests", () => {
             expect(Validation.doesDuplicateNamesExist(database, celestialObject)).toBe(false);
         });
     });
-})
+});
