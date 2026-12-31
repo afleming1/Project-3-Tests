@@ -62,13 +62,13 @@ export const dashboardTest = loginTest.extend<DashboardFixtures>({
     }
 });
 
-/*export const deleteTest = loginTest.extend<DeleteFixtures>({
+export const deleteTest = dashboardTest.extend<DeleteFixtures>({
     delete: async ({ page }, use) => {
         const dashboardPom = new DashboardPOM(page);
 
         await use(dashboardPom);
     }
-});*/
+});
 
 export const registrationTest = loginTest.extend<RegistrationFixtures>({
     registration: async ({ page }, use) => {
