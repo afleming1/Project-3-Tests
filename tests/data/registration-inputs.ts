@@ -1,21 +1,24 @@
-import type { InvalidRegistrationTestData, RegistrationTestData } from "../interfaces/registration-interfaces.js";
+import type { RegistrationTestData } from "../interfaces/registration-interfaces.js";
 
 export const validUsernameValidPasswordTestData: RegistrationTestData[] = [
     {
         username: "U_3r-",
-        password: "Pass5"
+        password: "Pass5",
+        expectedAlert: "Account created successfully"
     },
     {
         username: "U_3r-U_3r-U_3r-U_3r-U_3r-U_3r-",
-        password: "Pass5Pass5Pass5Pass5Pass5Pass5"
+        password: "Pass5Pass5Pass5Pass5Pass5Pass5",
+        expectedAlert: "Account created successfully"
     },
     {
         username: "user1",
-        password: "Pass5"
+        password: "Pass5",
+        expectedAlert: "Account created successfully"
     }
 ]
 
-export const validUsernameInvalidPasswordTestData: InvalidRegistrationTestData[] = [
+export const validUsernameInvalidPasswordTestData: RegistrationTestData[] = [
     {
         username: "U_3r-",
         password: "5ass",
@@ -53,7 +56,7 @@ export const validUsernameInvalidPasswordTestData: InvalidRegistrationTestData[]
     }
 ]
 
-export const invalidUsernameValidPasswordTestData: InvalidRegistrationTestData[] = [
+export const invalidUsernameValidPasswordTestData: RegistrationTestData[] = [
     {
         username: "U_3r",
         password: "Pass5",
@@ -96,7 +99,7 @@ export const invalidUsernameValidPasswordTestData: InvalidRegistrationTestData[]
     }
 ]
 
-export const invalidUsernameInvalidPasswordTestData: InvalidRegistrationTestData[] = [
+export const invalidUsernameInvalidPasswordTestData: RegistrationTestData[] = [
     {
         username: "U_3r",
         password: "5ass",
@@ -139,7 +142,7 @@ export const invalidUsernameInvalidPasswordTestData: InvalidRegistrationTestData
     },
 ]
 
-export const preexistingUserTestData: InvalidRegistrationTestData[] = [
+export const preexistingUserTestData: RegistrationTestData[] = [
     {
         username: "Batman",
         password: "Pass5",
