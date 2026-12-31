@@ -1,5 +1,5 @@
-import { databaseTest } from "./data/fixtures.js";
-import { duplicateDatabaseTestData, reservedDatabaseTestData } from "./data/test-inputs.js";
+import { databaseTest } from "./fixtures/tests.js";
+import { duplicateDatabaseTestData, reservedDatabaseTestData } from "./data/database-inputs.js";
 import { expect } from "@playwright/test";
 import * as Validation from "./utils/validation.js";
 

@@ -1,32 +1,4 @@
-import type { DashboardTestData, DatabaseTestData, InvalidLoginTestData, LoginTestData, ReservedDatabaseTestData } from "./interfaces.js";
-
-export const reservedDatabaseTestData: ReservedDatabaseTestData[] = [
-    {
-        celestialObject: "planet",
-        name: "Earth"
-    },
-    {
-        celestialObject: "planet",
-        name: "Mars"
-    },
-    {
-        celestialObject: "moon",
-        name: "Luna"
-    },
-    {
-        celestialObject: "moon",
-        name: "Titan"
-    }
-];
-
-export const duplicateDatabaseTestData: DatabaseTestData[] = [
-    {
-        celestialObject: "planet"
-    },
-    {
-        celestialObject: "moon"
-    }
-];
+import type { InvalidLoginTestData, LoginTestData } from "../interfaces/interfaces.js";
 
 export const batman: LoginTestData = {
     username: "Batman",
@@ -71,22 +43,5 @@ export const unregisteredLoginTestData: InvalidLoginTestData[] = [
         username: "EricTrainingRev",
         password: "validPassword123",
         expectedAlert: "Unknown user"
-    }
-];
-
-export const dashboardTestData: DashboardTestData[] = [
-    {
-        ...batman,
-        ownPlanet: "Earth",
-        ownMoon: "Luna",
-        otherPlanet: "Mars",
-        otherMoon: "Titan"
-    },
-    {
-        ...superman,
-        ownPlanet: "Mars",
-        ownMoon: "Titan",
-        otherPlanet: "Earth",
-        otherMoon: "Luna"
     }
 ];

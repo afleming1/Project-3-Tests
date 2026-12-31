@@ -1,8 +1,10 @@
-import { dashboardTest } from "./data/fixtures.js";
+import { dashboardTest } from "./fixtures/tests.js";
 import { expect } from "@playwright/test";
-import { batman, dashboardTestData } from "./data/test-inputs.js";
+import { dashboardTestData } from "./data/dashboard-inputs.js";
+import { batman } from "./data/login-inputs.js";
 import { captureDialog } from "./utils/dialogs.js";
 import * as Validation from "./utils/validation.js";
+
 
 dashboardTest.describe("Dashboard Tests", () => {
     dashboardTest("Users who are not logged in cannot reach the dashboard", async ({ dashboard, login, page }) => {

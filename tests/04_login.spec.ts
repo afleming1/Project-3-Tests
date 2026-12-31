@@ -1,6 +1,6 @@
-import { loginTest } from "./data/fixtures.js";
+import { loginTest } from "./fixtures/tests.js";
 import { expect } from "@playwright/test";
-import { loginTestData, wrongPasswordTestData, unregisteredLoginTestData } from "./data/test-inputs.js";
+import { loginTestData, unregisteredLoginTestData, wrongPasswordTestData } from "./data/login-inputs.js";
 import { captureDialog } from "./utils/dialogs.js";
 
 loginTest.describe("Login Tests", () => {

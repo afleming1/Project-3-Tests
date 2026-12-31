@@ -1,7 +1,7 @@
 import { test as base } from "@playwright/test";
-import type { DashboardFixtures, DatabaseFixtures, LoginFixtures } from "./interfaces.js";
 import { DashboardPOM } from "../pom/dashboard.js";
 import { LoginPOM } from "../pom/login.js";
+import type { DashboardFixtures, DatabaseFixtures, LoginFixtures } from "./fixtures.js";
 
 export const databaseTest = base.extend<DatabaseFixtures>({
     database: async ({}, use) => {
