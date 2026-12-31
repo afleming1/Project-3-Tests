@@ -1,4 +1,32 @@
-import type { DashboardTestData, InvalidLoginTestData, LoginTestData } from "./interfaces.js";
+import type { DashboardTestData, DatabaseTestData, InvalidLoginTestData, LoginTestData, ReservedDatabaseTestData } from "./interfaces.js";
+
+export const reservedDatabaseTestData: ReservedDatabaseTestData[] = [
+    {
+        celestialObject: "planet",
+        name: "Earth"
+    },
+    {
+        celestialObject: "planet",
+        name: "Mars"
+    },
+    {
+        celestialObject: "moon",
+        name: "Luna"
+    },
+    {
+        celestialObject: "moon",
+        name: "Titan"
+    }
+];
+
+export const duplicateDatabaseTestData: DatabaseTestData[] = [
+    {
+        celestialObject: "planet"
+    },
+    {
+        celestialObject: "moon"
+    }
+];
 
 export const batman: LoginTestData = {
     username: "Batman",
