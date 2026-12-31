@@ -1,4 +1,4 @@
-import type { InvalidLoginTestData, LoginTestData } from "../interfaces/interfaces.js";
+import type { InvalidLoginTestData, LoginTestData } from "../interfaces/login-interfaces.js";
 
 export const batman: LoginTestData = {
     username: "Batman",

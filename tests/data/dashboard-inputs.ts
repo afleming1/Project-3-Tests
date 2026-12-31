@@ -1,4 +1,4 @@
-import type { DashboardTestData } from "../interfaces/interfaces.js";
+import type { DashboardTestData } from "../interfaces/dashboard-interfaces.js";
 import { batman, superman } from "./login-inputs.js";
 
 export const dashboardTestData: DashboardTestData[] = [

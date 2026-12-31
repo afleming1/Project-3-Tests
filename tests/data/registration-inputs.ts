@@ -103,42 +103,42 @@ export const invalidUsernameInvalidPasswordTestData: RegistrationTestData[] = [
     {
         username: "U_3r",
         password: "5ass",
-        expectedAlert: ""
+        expectedAlert: "Invalid username"
     },
     {
         username: "U_3r-U_3r-U_3r-U_3r-U_3r-U_3r-c",
         password: "5Pass5Pass5Pass5Pass5Pass5",
-        expectedAlert: ""
+        expectedAlert: "Invalid username"
     },
     {
         username: "U_3r/",
         password: "Pass5Pass5Pass5Pass5Pass5000000",
-        expectedAlert: ""
+        expectedAlert: "Invalid username"
     },
     {
         username: "4_3rdgfds",
         password: "Uddrd",
-        expectedAlert: ""
+        expectedAlert: "Invalid username"
     },
     {
         username: "U_3r",
         password: "5Pass5Pass5Pass5Pass5Pass5",
-        expectedAlert: ""
+        expectedAlert: "Invalid username"
     },
     {
         username: "U_3r-U_3r-U_3r-U_3r-U_3r-U_3r-c",
         password: "Pass5Pass5Pass5Pass5Pass5000000",
-        expectedAlert: ""
+        expectedAlert: "Invalid username"
     },
     {
         username: "U_3r/",
         password: "Uddrd",
-        expectedAlert: ""
+        expectedAlert: "Invalid username"
     },
     {
         username: "4_3rdgfds",
         password: "5ass",
-        expectedAlert: ""
+        expectedAlert: "Invalid username"
     },
 ]
 

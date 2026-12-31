@@ -1,7 +1,8 @@
 import { test as base } from "@playwright/test";
 import { DashboardPOM } from "../pom/dashboard.js";
 import { LoginPOM } from "../pom/login.js";
-import type { DashboardFixtures, DatabaseFixtures, LoginFixtures } from "./fixtures.js";
+import type { DashboardFixtures, DatabaseFixtures, DeleteFixtures, LoginFixtures, RegistrationFixtures } from "./fixtures.js";
+import { RegistrationPOM } from "../pom/registration.js";
 
 export const databaseTest = base.extend<DatabaseFixtures>({
     database: async ({}, use) => {
@@ -58,5 +59,21 @@ export const dashboardTest = loginTest.extend<DashboardFixtures>({
         } finally {
             database.close();
         }
+    }
+});
+
+/*export const deleteTest = loginTest.extend<DeleteFixtures>({
+    delete: async ({ page }, use) => {
+        const dashboardPom = new DashboardPOM(page);
+
+        await use(dashboardPom);
+    }
+});*/
+
+export const registrationTest = loginTest.extend<RegistrationFixtures>({
+    registration: async ({ page }, use) => {
+        const registrationPom = new RegistrationPOM(page);
+
+        await use(registrationPom);
     }
 });

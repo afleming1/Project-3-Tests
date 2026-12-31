@@ -1,4 +1,4 @@
-import type { DatabaseTestData, ReservedDatabaseTestData } from "../interfaces/interfaces.js";
+import type { DatabaseTestData, ReservedDatabaseTestData } from "../interfaces/database-interfaces.js";
 
 export const reservedDatabaseTestData: ReservedDatabaseTestData[] = [
     {
