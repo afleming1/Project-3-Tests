@@ -1,8 +1,8 @@
 import { test as base } from "@playwright/test";
 import { DashboardPOM } from "../pom/dashboard.js";
 import { LoginPOM } from "../pom/login.js";
-import type { DashboardFixtures, DatabaseFixtures, DeleteFixtures, LoginFixtures, NamingFixtures, RegistrationFixtures } from "./fixtures.js";
 import { RegistrationPOM } from "../pom/registration.js";
+import type { DashboardFixtures, DatabaseFixtures, DeleteFixtures, LoginFixtures, NamingFixtures, PlanetMoonImageFixtures, RegistrationFixtures } from "./fixtures.js";
 
 export const databaseTest = base.extend<DatabaseFixtures>({
     database: async ({}, use) => {
@@ -75,6 +75,14 @@ export const namingTest = dashboardTest.extend<NamingFixtures>({
         const dashboardPom = new DashboardPOM(page);
 
         await use(dashboardPom)
+    }
+});
+
+export const planetMoonImageTest = dashboardTest.extend<PlanetMoonImageFixtures>({
+    planetMoonImage: async ({ page }, use) => {
+        const dashboardPom = new DashboardPOM(page);
+
+        await use(dashboardPom);
     }
 });
 
