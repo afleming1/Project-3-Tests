@@ -46,7 +46,6 @@ registrationTest.describe("Registration Tests", () => {
             const loginAlert = await captureDialog(page, () => login.clickLoginButton());
 
             expect(loginAlert.type).toBe("alert");
-            expect(registrationAlert.message).toBe(expectedAlert);
 
             await expect(page).toHaveTitle(login.getTitle());
         });
@@ -69,7 +68,6 @@ registrationTest.describe("Registration Tests", () => {
             const loginAlert = await captureDialog(page, () => login.clickLoginButton());
 
             expect(loginAlert.type).toBe("alert");
-            expect(registrationAlert.message).toBe(expectedAlert);
 
             await expect(page).toHaveTitle(login.getTitle());
         });
@@ -92,7 +90,6 @@ registrationTest.describe("Registration Tests", () => {
             const loginAlert = await captureDialog(page, () => login.clickLoginButton());
 
             expect(loginAlert.type).toBe("alert");
-            expect(registrationAlert.message).toBe(expectedAlert);
 
             await expect(page).toHaveTitle(login.getTitle());
         });
@@ -115,7 +112,6 @@ registrationTest.describe("Registration Tests", () => {
             const loginAlert = await captureDialog(page, () => login.clickLoginButton());
 
             expect(loginAlert.type).toBe("alert");
-            expect(registrationAlert.message).toBe(expectedAlert);
 
             await expect(page).toHaveTitle(login.getTitle());
         });

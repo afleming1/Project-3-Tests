@@ -3,11 +3,12 @@ import { DashboardPOM } from "../pom/dashboard.js";
 import { LoginPOM } from "../pom/login.js";
 import { RegistrationPOM } from "../pom/registration.js";
 import type { DashboardFixtures, DatabaseFixtures, DeleteFixtures, LoginFixtures, NamingFixtures, PlanetMoonImageFixtures, RegistrationFixtures } from "./fixtures.js";
+import { fileURLToPath } from "node:url";
+
+const dbPath = fileURLToPath(new URL("../../planetarium.db", import.meta.url));
 
 export const databaseTest = base.extend<DatabaseFixtures>({
     database: async ({}, use) => {
-        const dbPath = "G:/Revature Stuff/Revature Projects/Project-3-Tests/planetarium.db";
-
         if (!dbPath || !dbPath.trim()) {
             throw new Error("Set PLANETARIUM_DB_PATH to the SQLite database used by the Planetarium application.");
         }
@@ -42,8 +43,6 @@ export const dashboardTest = loginTest.extend<DashboardFixtures>({
     },
 
     db: async ({}, use) => {
-        const dbPath = "G:/Revature Stuff/Revature Projects/Project-3-Tests/planetarium.db";
-
         if (!dbPath || !dbPath.trim()) {
             throw new Error("Set PLANETARIUM_DB_PATH to the SQLite database used by the Planetarium application.");
         }
