@@ -1,14 +1,10 @@
+import type { Database } from "better-sqlite3";
 import type { DashboardPOM } from "../pom/dashboard.js";
 import type { LoginPOM } from "../pom/login.js";
-import type { Database } from "better-sqlite3";
 import type { RegistrationPOM } from "../pom/registration.js";
 
 export interface DatabaseFixtures {
     database: Database
-}
-
-export interface LoginFixtures {
-    login: LoginPOM
 }
 
 export interface DashboardFixtures {
@@ -20,8 +16,16 @@ export interface DeleteFixtures {
     delete: DashboardPOM
 }
 
+export interface LoginFixtures {
+    login: LoginPOM
+}
+
 export interface NamingFixtures {
     naming: DashboardPOM
+}
+
+export interface PlanetMoonImageFixtures {
+    planetMoonImage: DashboardPOM
 }
 
 export interface RegistrationFixtures {
