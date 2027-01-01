@@ -2,37 +2,47 @@ import { deleteTest } from "./fixtures/tests.js";
 import { expect } from "@playwright/test";
 
 deleteTest.describe("Delete Tests", () => {
-    deleteTest("Delete planet tests", async ({ dashboard, login }) => {
+    deleteTest.beforeEach(async ({ dashboard, login, page }) => {
         await login.openLoginPage();
         await login.enterUsernameAndPasswordInputs("Batman", "Iamthenight1939");
         await login.clickLoginButton();
 
+        await expect(page).toHaveTitle("Home");
+
         await dashboard.waitForCelestialDisplayed("planet", "Earth");
-
-        if (await dashboard.isCelestialDisplayed("planet", "Delete this planet")) {
-            await dashboard.deleteCelestial("planet", "Delete this planet");
-        }
-
-        await dashboard.createPlanet("Delete this planet");
-        await dashboard.waitForCelestialDisplayed("planet", "Delete this planet");
-
-        expect(dashboard.isCelestialDisplayed("planet", "Delete this planet"));
     });
 
-    deleteTest("Delete moon tests", async ({ dashboard, login }) => {
-        await login.openLoginPage();
-        await login.enterUsernameAndPasswordInputs("Batman", "Iamthenight1939");
-        await login.clickLoginButton();
+    deleteTest("Users are able to delete moons", async ({ dashboard }) => {
+        const moonName = "DELETE THIS MOON";
 
-        await dashboard.waitForCelestialDisplayed("planet", "Earth");
-
-        if (await dashboard.isCelestialDisplayed("moon", "Delete this moon")) {
-            await dashboard.deleteCelestial("moon", "Delete this moon");
+        if (await dashboard.isCelestialDisplayed("moon", moonName)) {
+            await dashboard.deleteCelestial("moon", moonName);
         }
 
-        await dashboard.createMoon("Delete this moon", "1");
-        await dashboard.waitForCelestialDisplayed("moon", "Delete this moon");
+        await dashboard.createMoon(moonName, "1");
+        await dashboard.waitForCelestialDisplayed("moon", moonName);
 
-        expect(dashboard.isCelestialDisplayed("moon", "Delete this moon"));
+        expect(await dashboard.isCelestialDisplayed("moon", moonName)).toBe(true);
+
+        await dashboard.deleteCelestial("moon", moonName);
+
+        expect(await dashboard.isCelestialDisplayed("moon", moonName)).toBe(false);
+    });
+
+    deleteTest("Users are able to delete planets", async ({ dashboard }) => {
+        const planetName = "DELETE THIS PLANET";
+
+        if (await dashboard.isCelestialDisplayed("planet", planetName)) {
+            await dashboard.deleteCelestial("planet", planetName);
+        }
+
+        await dashboard.createPlanet(planetName);
+        await dashboard.waitForCelestialDisplayed("planet", planetName);
+
+        expect(await dashboard.isCelestialDisplayed("planet", planetName)).toBe(true);
+
+        await dashboard.deleteCelestial("planet", planetName);
+
+        expect(await dashboard.isCelestialDisplayed("planet", planetName)).toBe(false);
     });
 });
