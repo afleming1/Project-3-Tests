@@ -24,7 +24,7 @@ loginTest.describe("Login Tests", () => {
     wrongPasswordTestData.forEach((data, index) => {
         const { username, password, expectedAlert } = data;
 
-        loginTest(`Users cannot log in without their password - ${username} (case ${index + 1})`, async ({ login, page }) => {
+        loginTest(`Users cannot log in without their password - ${username} (Case ${index + 1})`, async ({ login, page }) => {
             await login.enterUsernameAndPasswordInputs(username, password);
 
             const alert = await captureDialog(page, () => login.clickLoginButton());

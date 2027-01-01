@@ -105,6 +105,9 @@ export class DashboardPOM {
         await this.moonName.fill(moonName);
         await this.orbitedPlanet.fill(orbitedPlanetId);
 
+        await expect(this.moonName).toHaveValue(moonName);
+        await expect(this.orbitedPlanet).toHaveValue(orbitedPlanetId);
+
         if (relativePath != null && relativePath.trim().length > 0) {
             const absolutePath = path.resolve(relativePath);
 
@@ -118,6 +121,8 @@ export class DashboardPOM {
         await this.selectType("planet");
 
         await this.planetName.fill(planetName);
+
+        await expect(this.planetName).toHaveValue(planetName);
 
         if (relativePath != null && relativePath.trim().length > 0) {
             const absolutePath = path.resolve(relativePath);
@@ -172,6 +177,27 @@ export class DashboardPOM {
         }
 
         return planetOwner.trim() === expectedUser.trim();
+    }
+
+    async wasCelestialAdded(type: string, name: string): Promise<boolean> {
+        await expect(this.celestialTable).toBeVisible();
+
+        try {
+            await this.celestialRow(type, name).first().waitFor({
+                state: "attached",
+                timeout: 2000
+            });
+
+            return true;
+        } catch (error) {
+            if (error instanceof Error && error.name === "TimeoutError") {
+                await expect(this.celestialTable).toBeVisible();
+
+                return false;
+            }
+
+            throw error;
+        }
     }
 
     private celestialRow(type: string, name: string): Locator {

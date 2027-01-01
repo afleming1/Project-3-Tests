@@ -23,10 +23,19 @@ export default defineConfig({
     },
 
     projects: [
-        {
+        /*{
             name: 'chromium',
-            use: { ...devices['Desktop Chrome'], headless: false },
-        },
+            use: { ...devices['Desktop Chrome'], headless: true },
+        },*/
+
+        {
+            name: "chromium",
+            use: {
+                ...devices["Desktop Chrome"],
+                channel: "chrome",
+                headless: false
+            }
+        }
 
         /*{
             name: 'firefox',
