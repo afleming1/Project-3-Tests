@@ -5,20 +5,19 @@ import * as path from "node:path";
 import { randomUUID } from "node:crypto";
 
 planetMoonImageTest.describe("Planet Moon Image Tests", () => {
-    planetMoonImageTest.beforeEach(async ({ login, page }) => {
+    planetMoonImageTest.beforeEach(async ({ login, dashboard, page }) => {
         await login.openLoginPage();
         await login.enterUsernameAndPasswordInputs("Batman", "Iamthenight1939");
         await login.clickLoginButton();
 
         await expect(page).toHaveTitle("Home");
+        await dashboard.waitForCelestialDisplayed("planet", "Earth");
     });
 
     planetFiles.forEach((data) => {
         const { filename, expectedOutcome } = data;
 
         planetMoonImageTest(`Adding a planet with an image file - ${filename} (${expectedOutcome})`, async ({ dashboard }) => {
-            await dashboard.selectType("planet");
-
             const planetName = generateUniqueName("Planet");
             const relativePath = path.resolve(process.cwd(), "tests/data/images", filename);
 
@@ -38,8 +37,6 @@ planetMoonImageTest.describe("Planet Moon Image Tests", () => {
         const { filename, expectedOutcome } = data;
 
         planetMoonImageTest(`Adding a moon with an image file - ${filename} (${expectedOutcome})`, async ({ dashboard }) => {
-            await dashboard.selectType("moon");
-
             const moonName = generateUniqueName("Moon");
             const relativePath = path.resolve(process.cwd(), "tests/data/images", filename);
 
@@ -56,8 +53,6 @@ planetMoonImageTest.describe("Planet Moon Image Tests", () => {
     });
 
     planetMoonImageTest("Adding a planet without an image file", async ({ dashboard }) => {
-        await dashboard.selectType("planet");
-
         const planetName = generateUniqueName("Planet");
 
         await dashboard.createPlanet(planetName);
@@ -67,8 +62,6 @@ planetMoonImageTest.describe("Planet Moon Image Tests", () => {
     });
 
     planetMoonImageTest("Adding a moon without an image file", async ({ dashboard }) => {
-        await dashboard.selectType("moon");
-
         const moonName = generateUniqueName("Moon");
 
         await dashboard.createMoon(moonName, "1");
