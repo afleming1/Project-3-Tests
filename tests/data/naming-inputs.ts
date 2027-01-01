@@ -46,14 +46,14 @@ export const invalidMoonNames: MoonTestData[] = [
     },
 ];
 
-export const globallyUniqueMoonNames: MoonTestData[] = [
+export const reservedMoonNames: MoonTestData[] = [
     {
         celestialObject: "moon",
         moonName: "Luna"
     },
     {
         celestialObject: "moon",
-        moonName: "Luna"
+        moonName: "Titan"
     }
 ];
 
@@ -103,7 +103,7 @@ export const invalidPlanetNames: PlanetTestData[] = [
     }
 ];
 
-export const globallyUniquePlanetNames: PlanetTestData[] = [
+export const reservedPlanetNames: PlanetTestData[] = [
     {
         celestialObject: "planet",
         planetName: "Earth"
